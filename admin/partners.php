@@ -1,8 +1,5 @@
 <?php
-// Admin – Homepage partners (logos)
-// - Guards access (admin only)
-// - Upload logos (PNG/JPG/WEBP), optional URL, display order
-// - Toggle active and delete (with file removal)
+
 session_start();
 include '../includes/db.php';
 

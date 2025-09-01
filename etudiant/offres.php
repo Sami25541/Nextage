@@ -132,7 +132,7 @@ include '../includes/header.php';
                 </div>
                 <div class="offer-actions">
                     <a href="/Sujet1/view_profile.php?id=<?= $offre['entreprise_id'] ?>" class="btn-etudiant btn-etudiant-secondary" target="_blank">
-                        👁️ Voir l'entreprise
+                         Voir l'entreprise
                     </a>
                     <?php if (in_array($offre['id'], $applied_offer_ids)): ?>
                         <span class="btn-etudiant btn-disabled">Déjà Postulé</span>

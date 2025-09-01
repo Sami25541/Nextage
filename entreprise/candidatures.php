@@ -188,7 +188,7 @@ include '../includes/header.php';
                     <p><strong>Date:</strong> <?= date('d/m/Y', strtotime($candidature['date_candidature'])) ?></p>
                     <div class="candidate-actions">
                         <a href="/Sujet1/view_profile.php?id=<?= $candidature['etudiant_id'] ?>" class="btn btn-secondary btn-sm" target="_blank">
-                            👁️ Voir le profil
+                             Voir le profil
                         </a>
                         <?php if ($candidature['cv']): ?>
                             <a href="/Sujet1/uploads/<?= htmlspecialchars($candidature['cv']) ?>" target="_blank" class="btn btn-secondary btn-sm">Voir le CV</a>
