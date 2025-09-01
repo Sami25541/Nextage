@@ -1,0 +1,123 @@
+.admin-header {
+    text-align: center;
+    margin-bottom: 30px;
+    padding: 20px;
+    background-color: #f8f9fa;
+    border-bottom: 1px solid #e9ecef;
+    border-radius: 8px;
+}
+
+.admin-header h1 {
+    color: #343a40;
+    margin-bottom: 10px;
+    font-size: 2.2em;
+}
+
+.admin-header p {
+    color: #6c757d;
+    font-size: 1.1em;
+}
+
+.messages-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 25px;
+    margin-top: 30px;
+    padding: 0 20px;
+}
+
+.message-card {
+    background-color: #ffffff;
+    border: 1px solid #dee2e6;
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    display: flex;
+    flex-direction: column;
+}
+
+.message-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+}
+
+.message-card.unread {
+    border-left: 5px solid #007bff; /* Highlight unread messages */
+}
+
+.message-card.read {
+    opacity: 0.8;
+}
+
+.message-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 15px;
+    border-bottom: 1px solid #f1f3f5;
+    padding-bottom: 10px;
+}
+
+.message-header h3 {
+    margin: 0;
+    font-size: 1.4em;
+    color: #007bff; /* Primary color for subject */
+    flex-grow: 1;
+    padding-right: 10px;
+}
+
+.message-date {
+    font-size: 0.9em;
+    color: #6c757d;
+    white-space: nowrap;
+}
+
+.message-card p {
+    margin-bottom: 8px;
+    color: #495057;
+}
+
+.message-card strong {
+    color: #343a40;
+}
+
+.message-content {
+    margin-top: 15px;
+    line-height: 1.6;
+    color: #343a40;
+    flex-grow: 1;
+}
+
+.message-actions {
+    margin-top: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding-top: 15px;
+    border-top: 1px dashed #e9ecef;
+}
+
+.message-actions-form {
+    margin-top: 20px;
+    padding: 0 20px;
+}
+
+.message-actions-form .btn-primary {
+    display: block;
+    width: fit-content;
+    margin: 20px auto;
+    padding: 10px 25px;
+    font-size: 1.1em;
+    border-radius: 5px;
+    background-color: #28a745; /* Green for mark as read */
+    border-color: #28a745;
+    transition: background-color 0.2s ease;
+}
+
+.message-actions-form .btn-primary:hover {
+    background-color: #218838;
+    border-color: #1e7e34;
+}
+
+/* Alerts removed to use global styles */

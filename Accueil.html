@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="refresh" content="0; url=/Sujet1/Accueil.php">
+  <script>window.location.replace('/Sujet1/Accueil.php');</script>
+  <title>Redirection…</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+
+  <!-- Main stylesheet -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- ===== Header / Navigation ===== -->
+  <header class="site-header">
+    <div class="wrapper navbar">
+      <a href="/Sujet1/Accueil.php" class="logo">
+        <img src="Images/Logo.png" alt="Logo" class="logo__img" />
+      </a>
+
+      <nav class="nav-links">
+        <a href="/Sujet1/Accueil.php">Accueil</a>
+        <a href="login.php">Connexion</a>
+        <a href="register.php">Inscription</a>
+        <a href="#features">Fonctionnalités</a>
+        <a href="#testimonials">Témoignages</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero__container wrapper">
+      <div class="hero__text">
+        <h1 class="hero__title">Votre passerelle vers le stage idéal</h1>
+        <p class="hero__subtitle">Trouvez, postulez et gérez vos stages étudiants en toute simplicité.</p>
+        <div class="hero__actions">
+          <a href="register.php" class="btn btn--primary">Je m'inscris</a>
+          <a href="#features" class="btn btn--secondary">Découvrir les fonctionnalités</a>
+        </div>
+      </div>
+      <div class="hero__media">
+        <img src="Images/hero-bg.jpg" alt="Étudiants travaillant ensemble" />
+        <div class="media-badge">+200 nouvelles offres cette semaine</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="features" id="features">
+    <div class="wrapper">
+      <h2 class="section-title">Nos Fonctionnalités</h2>
+      <p class="section-subtitle">Découvrez les outils qui font de StageÉtudiant la plateforme de référence pour les stages</p>
+      <div class="features-grid">
+        <article class="card">
+          <div class="card__icon">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M21 21L16.514 16.506L21 21ZM19 10.5C19 15.194 15.194 19 10.5 19C5.806 19 2 15.194 2 10.5C2 5.806 5.806 2 10.5 2C15.194 2 19 5.806 19 10.5Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <h3 class="card__title">Recherche Avancée</h3>
+          <p>Trouvez des offres de stage parfaitement adaptées à vos compétences grâce à notre moteur de recherche intelligent.</p>
+        </article>
+
+        <article class="card">
+          <div class="card__icon">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M9 12L11 14L15 10M21 12C21 16.9706 16.9706 21 12 21C7.02944 21 3 16.9706 3 12C3 7.02944 7.02944 3 12 3C16.9706 3 21 7.02944 21 12Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <h3 class="card__title">Candidature Simplifiée</h3>
+          <p>Postulez en un clic et suivez vos demandes sur un tableau de bord intuitif et personnalisé.</p>
+        </article>
+
+        <article class="card">
+          <div class="card__icon">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M9 19V13C9 11.8954 9.89543 11 11 11H13C14.1046 11 15 11.8954 15 13V19M9 19C9 20.1046 9.89543 21 11 21H13C14.1046 21 15 20.1046 15 19M9 19V9C9 7.89543 9.89543 7 11 7H13C14.1046 7 15 7.89543 15 9V19M3 5C3 3.89543 3.89543 3 5 3H19C20.1046 3 21 3.89543 21 5V7C21 8.10457 20.1046 9 19 9H5C3.89543 9 3 8.10457 3 7V5Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <h3 class="card__title">Suivi & Feedback</h3>
+          <p>Recevez des retours constructifs en temps réel pour faire évoluer votre parcours professionnel.</p>
+        </article>
+
+        <article class="card">
+          <div class="card__icon">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M15 17H20L18.5951 15.5951C18.2141 15.2141 18 14.6973 18 14.1585V11C18 8.38757 16.3304 6.16509 14 5.34142V5C14 3.89543 13.1046 3 12 3C10.8954 3 10 3.89543 10 5V5.34142C7.66962 6.16509 6 8.38757 6 11V14.1585C6 14.6973 5.78595 15.2141 5.40493 15.5951L4 17H9M15 17V18C15 19.6569 13.6569 21 12 21C10.3431 21 9 19.6569 9 18V17M15 17H9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <h3 class="card__title">Alertes Personnalisées</h3>
+          <p>Restez informé des nouvelles opportunités correspondant à votre profil grâce à nos notifications intelligentes.</p>
+        </article>
+
+        <article class="card">
+          <div class="card__icon">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M2 17L12 22L22 17" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M2 12L12 17L22 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <h3 class="card__title">Gestion Multi-Plateforme</h3>
+          <p>Accédez à votre espace depuis n'importe quel appareil avec une synchronisation parfaite de vos données.</p>
+        </article>
+
+        <article class="card">
+          <div class="card__icon">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M9 12L11 14L15 10M12 3L13.9101 4.87147C14.3622 5.32362 14.5882 5.54969 14.8537 5.62307C15.0889 5.68829 15.3425 5.68829 15.5777 5.62307C15.8432 5.54969 16.0692 5.32362 16.5213 4.87147L18.4314 3H19.4721C20.4223 3 21.1829 3.76062 21.1829 4.71084V6.75131C21.1829 7.70153 20.4223 8.46215 19.4721 8.46215H18.4314L16.5213 9.59068C16.0692 10.0428 15.8432 10.2689 15.5777 10.3423C15.3425 10.4075 15.0889 10.4075 14.8537 10.3423C14.5882 10.2689 14.3622 10.0428 13.9101 9.59068L12 8.46215L10.0899 9.59068C9.6378 10.0428 9.4118 10.2689 9.14625 10.3423C8.91108 10.4075 8.65748 10.4075 8.42231 10.3423C8.15676 10.2689 7.93076 10.0428 7.47866 9.59068L5.56859 8.46215H4.52786C3.57764 8.46215 2.81702 7.70153 2.81702 6.75131V4.71084C2.81702 3.76062 3.57764 3 4.52786 3H5.56859L7.47866 4.87147C7.93076 5.32362 8.15676 5.54969 8.42231 5.62307C8.65748 5.68829 8.91108 5.68829 9.14625 5.62307C9.4118 5.54969 9.6378 5.32362 10.0899 4.87147L12 3Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <h3 class="card__title">Recommandations IA</h3>
+          <p>Bénéficiez de suggestions intelligentes basées sur votre profil et vos préférences pour optimiser vos chances.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+ 
+
+  <!-- ===== Testimonials ===== -->
+  <section class="testimonials" id="testimonials">
+    <div class="wrapper">
+      <h2 class="section-title">Ce que disent nos utilisateurs</h2>
+      <div class="testimonials-grid">
+        <div class="testimonial">
+          <div class="testimonial__content">
+            <p>"Grâce à StageÉtudiant, j'ai trouvé un stage parfaitement adapté à mon profil. La plateforme est intuitive et efficace !"</p>
+          </div>
+          <div class="testimonial__author">
+            <div class="author__avatar">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 12C14.7614 12 17 9.76142 17 7C17 4.23858 14.7614 2 12 2C9.23858 2 7 4.23858 7 7C7 9.76142 9.23858 12 12 12Z" fill="currentColor"/>
+                <path d="M12 14C7.58172 14 4 17.5817 4 22H20C20 17.5817 16.4183 14 12 14Z" fill="currentColor"/>
+              </svg>
+            </div>
+            <div class="author__info">
+              <h4>Marie D.</h4>
+              <p>Étudiante en Informatique</p>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial">
+          <div class="testimonial__content">
+            <p>"Une excellente solution pour les entreprises qui cherchent des stagiaires motivés. Nous avons trouvé des profils de grande qualité."</p>
+          </div>
+          <div class="testimonial__author">
+            <div class="author__avatar">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 12C14.7614 12 17 9.76142 17 7C17 4.23858 14.7614 2 12 2C9.23858 2 7 4.23858 7 7C7 9.76142 9.23858 12 12 12Z" fill="currentColor"/>
+                <path d="M12 14C7.58172 14 4 17.5817 4 22H20C20 17.5817 16.4183 14 12 14Z" fill="currentColor"/>
+              </svg>
+            </div>
+            <div class="author__info">
+              <h4>Thomas L.</h4>
+              <p>Responsable RH, TechCorp</p>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial">
+          <div class="testimonial__content">
+            <p>"Interface moderne et processus de candidature fluide. Les notifications en temps réel nous permettent de suivre efficacement nos candidatures."</p>
+          </div>
+          <div class="testimonial__author">
+            <div class="author__avatar">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 12C14.7614 12 17 9.76142 17 7C17 4.23858 14.7614 2 12 2C9.23858 2 7 4.23858 7 7C7 9.76142 9.23858 12 12 12Z" fill="currentColor"/>
+                <path d="M12 14C7.58172 14 4 17.5817 4 22H20C20 17.5817 16.4183 14 12 14Z" fill="currentColor"/>
+              </svg>
+            </div>
+            <div class="author__info">
+              <h4>Sarah M.</h4>
+              <p>Étudiante en Marketing Digital</p>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial">
+          <div class="testimonial__content">
+            <p>"NextAge nous a permis de gagner un temps précieux dans le recrutement des stagiaires. Un outil simple, moderne et très efficace."</p>
+          </div>
+          <div class="testimonial__author">
+            <div class="author__avatar">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 12C14.7614 12 17 9.76142 17 7C17 4.23858 14.7614 2 12 2C9.23858 2 7 4.23858 7 7C7 9.76142 9.23858 12 12 12Z" fill="currentColor"/>
+                <path d="M12 14C7.58172 14 4 17.5817 4 22H20C20 17.5817 16.4183 14 12 14Z" fill="currentColor"/>
+              </svg>
+            </div>
+            <div class="author__info">
+              <h4>Youssef B.</h4>
+              <p>Talent Acquisition, Enova</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Stats ===== -->
+  <section class="stats" id="stats">
+    <div class="wrapper">
+      <div class="stats-grid">
+        <div class="stat">
+          <div class="stat__number">1,500+</div>
+          <div class="stat__label">Stagiaires</div>
+        </div>
+        <div class="stat">
+          <div class="stat__number">200+</div>
+          <div class="stat__label">Entreprises</div>
+        </div>
+        <div class="stat">
+          <div class="stat__number">95%</div>
+          <div class="stat__label">Taux de satisfaction</div>
+        </div>
+        <div class="stat">
+          <div class="stat__number">4.9/5</div>
+          <div class="stat__label">Note moyenne</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Partners ===== -->
+  <section class="partners" id="partners">
+    <div class="wrapper">
+      <h2 class="section-title">Nos Partenaires de Confiance</h2>
+      <p class="section-subtitle">Ils nous font confiance pour connecter les talents de demain avec les entreprises innovantes</p>
+      <div class="partners-grid">
+        <div class="partenaire">
+          <a href="https://www.topnet.tn/" target="_blank" rel="noopener noreferrer">
+            <img src="Images/partners/Topnet.png" alt="Topnet" class="logo-partenaire">
+          </a>
+        </div>
+        <div class="partenaire">
+          <a href="https://www.tunisietelecom.tn/" target="_blank" rel="noopener noreferrer">
+            <img src="Images/partners/Tunisie Telecom.png" alt="Tunisie Télécom" class="logo-partenaire">
+          </a>
+        </div>
+        <div class="partenaire">
+          <a href="https://www.ooredoo.tn/" target="_blank" rel="noopener noreferrer">
+            <img src="Images/partners/ooredoo.svg" alt="Ooredoo Tunisie" class="logo-partenaire">
+          </a>
+        </div>
+        <div class="partenaire">
+          <a href="https://www.orange.tn/" target="_blank" rel="noopener noreferrer">
+            <img src="Images/partners/orange.svg" alt="Orange Tunisie" class="logo-partenaire">
+          </a>
+        </div>
+        <div class="partenaire">
+          <a href="https://www.ey.com/fr_tn" target="_blank" rel="noopener noreferrer">
+            <img src="Images/partners/ey.svg" alt="EY Tunisie" class="logo-partenaire">
+          </a>
+        </div>
+        <div class="partenaire">
+          <a href="https://www.biat.com.tn/" target="_blank" rel="noopener noreferrer">
+            <img src="Images/partners/biat.svg" alt="BIAT" class="logo-partenaire">
+          </a>
+        </div>
+        <div class="partenaire">
+          <a href="https://www.amenbank.com.tn/" target="_blank" rel="noopener noreferrer">
+            <img src="Images/partners/amenbank.svg" alt="Amen Bank" class="logo-partenaire">
+          </a>
+        </div>
+        <div class="partenaire">
+          <a href="https://www.groupe-telnet.com/" target="_blank" rel="noopener noreferrer">
+            <img src="Images/partners/telnet.svg" alt="TELNET" class="logo-partenaire">
+          </a>
+        </div>
+        <div class="partenaire">
+          <a href="https://www.vermeg.com/" target="_blank" rel="noopener noreferrer">
+            <img src="Images/partners/vermeg.svg" alt="VERMEG" class="logo-partenaire">
+          </a>
+        </div>
+      </div>
+      <div class="partners-cta">
+        <p>Vous souhaitez devenir partenaire ?</p>
+        <a href="#contact" class="btn btn--secondary">Nous Contacter</a>
+      </div>
+    </div>
+  </section>
+  <!-- ===== Contact ===== -->
+  <section class="contact" id="contact">
+    <div class="wrapper">
+      <div class="contact-container">
+        <div class="contact-info">
+          <h2 class="section-title">Contactez-nous</h2>
+          <p>Vous avez des questions ? Notre équipe est là pour vous aider à trouver le stage de vos rêves.</p>
+          <div class="contact-details">
+            <div class="contact-item">
+              <span class="contact-icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M3 8L10.89 13.26C11.2187 13.4793 11.6049 13.5963 12 13.5963C12.3951 13.5963 12.7813 13.4793 13.11 13.26L21 8M5 19H19C20.1046 19 21 18.1046 21 17V7C21 5.89543 20.1046 5 19 5H5C3.89543 5 3 5.89543 3 7V17C3 18.1046 3.89543 19 5 19Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+              <span>contact@stageetudiant.tn</span>
+            </div>
+            <div class="contact-item">
+              <span class="contact-icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M3 5C3 3.89543 3.89543 3 5 3H8.27924C8.70967 3 9.09181 3.27543 9.22792 3.68377L10.7257 8.17721C10.8831 8.64932 10.6694 9.16531 10.2243 9.38787L7.96701 10.5165C9.06925 12.9612 11.0388 14.9308 13.4835 16.033L14.6121 13.7757C14.8347 13.3306 15.3507 13.1169 15.8228 13.2743L20.3162 14.7721C20.7246 14.9082 21 15.2903 21 15.7208V19C21 20.1046 20.1046 21 19 21H18C9.71573 21 3 14.2843 3 6V5Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+              <span>+216 28880729</span>
+            </div>
+            <div class="contact-item">
+              <span class="contact-icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M21 10C21 17 12 23 12 23S3 17 3 10C3 7.61305 3.94821 5.32387 5.63604 3.63604C7.32387 1.94821 9.61305 1 12 1C14.3869 1 16.6761 1.94821 18.364 3.63604C20.0518 5.32387 21 7.61305 21 10Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M12 13C13.6569 13 15 11.6569 15 10C15 8.34315 13.6569 7 12 7C10.3431 7 9 8.34315 9 10C9 11.6569 10.3431 13 12 13Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+              <span>123 Rue de l'Innovation, 75000 Paris</span>
+            </div>
+          </div>
+        </div>
+        <form class="contact-form">
+          <div class="form-group">
+            <input type="text" placeholder="Votre nom" required>
+          </div>
+          <div class="form-group">
+            <input type="email" placeholder="Votre email" required>
+          </div>
+          <div class="form-group">
+            <input type="text" placeholder="Sujet">
+          </div>
+          <div class="form-group">
+            <textarea placeholder="Votre message" rows="5" required></textarea>
+          </div>
+          <button type="submit" class="btn btn--primary">Envoyer le message</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Footer ===== -->
+  <footer class="site-footer">
+    <div class="wrapper">
+      <div class="footer-content">
+        <div class="footer-about">
+          <a href="/Sujet1/Accueil.php" class="footer-logo">
+            <img src="Images/Logo.png" alt="NextAge" class="footer-logo__img" />
+          </a>
+          <p>Votre passerelle vers le stage idéal. Nous connectons les étudiants aux meilleures opportunités de stage.</p>
+        </div>
+        <div class="footer-links">
+          <h4>Liens rapides</h4>
+          <ul>
+            <li><a href="#">Accueil</a></li>
+            <li><a href="#features">Fonctionnalités</a></li>
+            <li><a href="#testimonials">Témoignages</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-social">
+          <h4>Suivez-nous</h4>
+          <div class="social-links">
+            <a href="#" aria-label="Facebook">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                <path d="M22 12.07C22 6.48 17.52 2 11.93 2S2 6.48 2 12.07C2 17.1 5.66 21.2 10.44 22v-7.02H7.9v-2.9h2.54V9.41c0-2.5 1.49-3.89 3.77-3.89 1.09 0 2.23.2 2.23.2v2.45h-1.26c-1.24 0-1.63.77-1.63 1.56v1.87h2.78l-.44 2.9h-2.34V22C18.34 21.2 22 17.1 22 12.07z"/>
+              </svg>
+            </a>
+            <a href="#" aria-label="Twitter">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                <path d="M4 4l7 8.5L4.5 20H7l5-5.3L16.5 20H20l-7.2-8.8L19.5 4H17l-4.7 4.9L8.5 4H4z"/>
+              </svg>
+            </a>
+            <a href="#" aria-label="LinkedIn">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                <path d="M4.98 3.5C4.98 4.88 3.86 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1 4.98 2.12 4.98 3.5zM.5 8.5h4V22h-4V8.5zM8.5 8.5h3.8v1.84h.05c.53-1 1.82-2.05 3.75-2.05 4 0 4.74 2.63 4.74 6.06V22h-4v-5.8c0-1.38-.02-3.16-1.93-3.16-1.93 0-2.23 1.5-2.23 3.05V22h-4V8.5z"/>
+              </svg>
+            </a>
+            <a href="#" aria-label="Instagram">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="2" y="2" width="20" height="20" rx="5" stroke="currentColor" stroke-width="2"/>
+                <circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="2"/>
+                <circle cx="17.5" cy="6.5" r="1.5" fill="currentColor"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2025 NextAge · Tous droits réservés</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

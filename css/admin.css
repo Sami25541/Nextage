@@ -1,0 +1,535 @@
+/* === Admin Panel Styles === */
+
+/* === Variables === */
+:root {
+    --clr-admin-primary: #2c3e50;
+    --clr-admin-secondary: #34495e;
+    --clr-admin-accent: #e23c8e; /* brand pink */
+    --clr-admin-background: #ecf0f1;
+    --clr-admin-text: #34495e;
+    --clr-admin-text-light: #7f8c8d;
+    --clr-white: #ffffff;
+    --shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+    --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+}
+
+/* ==== Brand alignment & polish for Admin ==== */
+:root {
+  --clr-admin-accent: #e23c8e; /* ensure brand pink */
+}
+
+/* ==== Stronger brand clarity for Admin ==== */
+.admin-dashboard-container { background: linear-gradient(180deg, #f8fafc 0%, #fff5fb 100%); }
+
+/* === Brand bridge to match homepage more closely (admin) === */
+.admin-dashboard-container .container {
+  max-width: 1200px;
+  margin: 0 auto;
+  font-family: 'Inter', system-ui, -apple-system, Segoe UI, Roboto, 'Helvetica Neue', Arial;
+}
+
+/* Removed alert overrides to use global styles */
+
+.admin-dashboard-container .btn--primary {
+  background: linear-gradient(135deg, #e23c8e 0%, #8b5cf6 100%);
+  color: #fff;
+  box-shadow: 0 10px 28px rgba(226,60,142,0.28);
+}
+.admin-dashboard-container .btn--primary:hover { transform: translateY(-2px); box-shadow: 0 16px 40px rgba(226,60,142,0.35); }
+
+/* === Base Styles === */
+.admin-dashboard-container .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem;
+}
+
+/* === Header === */
+.admin-header {
+    background: var(--clr-white);
+    padding: 2rem;
+    border-radius: 12px;
+    margin-bottom: 2rem;
+    box-shadow: var(--shadow-sm);
+}
+
+/* Headings clarity */
+.admin-header h1 { letter-spacing: 0.2px; }
+
+.admin-header p {
+    font-size: 1.1rem;
+    color: var(--clr-admin-text-light);
+    margin: 0.5rem 0 0 0;
+}
+
+/* === Cards === */
+.admin-card {
+    background: var(--clr-white);
+    border-radius: 12px;
+    padding: 2rem;
+    box-shadow: var(--shadow-md);
+    margin-bottom: 2rem;
+}
+
+/* Card top accent */
+.admin-card { position: relative; overflow: hidden; }
+.admin-card::before {
+  content: '';
+  position: absolute; left: 0; right: 0; top: 0; height: 4px;
+  background: linear-gradient(135deg, var(--clr-admin-accent), #8b5cf6);
+  pointer-events: none;
+}
+
+/* Card gradient border on hover */
+.admin-card::after {
+  content: '';
+  position: absolute; inset: 0; border-radius: 12px; border: 2px solid transparent;
+  background: linear-gradient(135deg, rgba(226,60,142,0.35), rgba(139,92,246,0.35)) border-box;
+  -webkit-mask: linear-gradient(#000 0 0) padding-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor; mask-composite: exclude; opacity: 0; transition: opacity 0.25s ease;
+  pointer-events: none;
+}
+.admin-card:hover::after { opacity: 1; }
+.admin-card h2 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--clr-admin-primary);
+    margin: 0 0 1.5rem 0;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid #e0e0e0;
+    position: relative;
+    z-index: 1;
+}
+
+/* === Tables === */
+.admin-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 1.5rem;
+}
+
+.admin-table th,
+.admin-table td {
+    padding: 1rem;
+    text-align: left;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+/* Table row hover and header clarity */
+.admin-table th { color: var(--clr-admin-text); background: #fafbfc; }
+.admin-table tbody tr:hover { background: #f6f7f9; }
+
+.admin-table th {
+    background-color: #f8f9fa;
+    font-weight: 600;
+    color: var(--clr-admin-text);
+}
+
+.admin-table tbody tr:hover {
+    background-color: #f1f3f5;
+}
+
+/* Table zebra and spacing */
+.admin-table tbody tr:nth-child(odd) { background: #fafbfc; }
+.admin-table tbody td { vertical-align: middle; }
+
+/* === Buttons === */
+.btn-admin {
+    padding: 0.75rem 1.5rem;
+    border-radius: 8px;
+    font-weight: 600;
+    text-decoration: none;
+    display: inline-block;
+    transition: all 0.2s ease;
+    border: none;
+    cursor: pointer;
+}
+
+/* Buttons focus states */
+.btn-admin { outline: none; }
+.btn-admin:focus-visible {
+  box-shadow: 0 0 0 4px rgba(226,60,142,0.25);
+}
+
+/* Buttons contrast */
+.btn-admin-primary { filter: saturate(1.05); }
+.btn-admin-primary:hover { filter: saturate(1.1); }
+
+.btn-admin-primary {
+    background-color: var(--clr-admin-accent);
+    color: var(--clr-white);
+}
+
+/* Primary button hover depth */
+.btn-admin-primary:hover { box-shadow: 0 10px 24px rgba(226,60,142,0.3); }
+
+.btn-admin-danger {
+    background-color: #e74c3c;
+    color: var(--clr-white);
+}
+
+.btn-admin-danger:hover {
+    background-color: #c0392b;
+}
+
+.btn-admin-success {
+    background-color: #2ecc71;
+    color: var(--clr-white);
+}
+
+.btn-admin-success:hover {
+    background-color: #27ae60;
+}
+
+/* === Status Indicators === */
+.status-badge {
+    padding: 0.25rem 0.75rem;
+    border-radius: 12px;
+    font-weight: 600;
+    font-size: 0.8rem;
+    text-transform: capitalize;
+}
+
+.status-valide,
+.status-acceptee {
+    background-color: #d4edda;
+    color: #155724;
+}
+
+.status-en_attente {
+    background-color: #fff3cd;
+    color: #856404;
+}
+
+.status-refusee { background-color: #fee2e2; color: #991b1b; }
+
+/* === Stats Page & Stat Cards === */
+.stat-card {
+    background: var(--clr-white);
+    padding: 1.5rem;
+    border-radius: 12px;
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    border-left: 5px solid var(--clr-admin-accent);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Stat card hover depth and border color already set to accent */
+.stat-card:hover { box-shadow: 0 12px 28px rgba(0,0,0,0.12); }
+
+.stat-card-value {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--clr-admin-primary);
+    line-height: 1;
+}
+
+.stat-card-label {
+    font-size: 1rem;
+    color: var(--clr-admin-text-light);
+    margin-top: 0.5rem;
+}
+
+/* Specific colors for stat cards */
+.stat-card.offers {
+    border-left-color: #f39c12; /* Orange */
+}
+
+.stat-card.applications {
+    border-left-color: var(--clr-admin-accent); /* Pink instead of Blue */
+}
+
+.stat-card.accepted {
+    border-left-color: #2ecc71; /* Green */
+}
+
+.actions-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+}
+
+.actions-grid .btn-admin {
+    text-align: center;
+    padding: 1rem;
+    font-size: 1rem;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.stats-list {
+    list-style-type: none;
+    padding: 0;
+    margin: 0;
+}
+
+.stats-list li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 0;
+    border-bottom: 1px solid #e0e0e0;
+    font-size: 16px;
+}
+
+.stats-list li:last-child {
+    border-bottom: none;
+}
+
+.stats-list span {
+    font-weight: 700;
+    font-size: 18px;
+    background-color: #f8f9fa;
+    color: var(--clr-admin-primary);
+    padding: 5px 10px;
+    border-radius: 5px;
+}
+
+/* Align nav/link tint to homepage */
+.navbar { background: #ffffff; border-bottom: 1px solid #e5e7eb; }
+.nav-links a { color: #e23c8e !important; border-bottom-color: transparent; }
+.nav-links a:hover, .nav-links a.active { color: #b82d74 !important; border-bottom-color: #e23c8e; }
+.profile-button { background-color: #e23c8e; }
+.profile-button:hover { background-color: #b82d74; }
+.logout-button:hover { background-color: #d1d5db; }
+
+/* === Admin Editable Tables (features, testimonials, partners) === */
+.admin-card .table {
+	display: grid;
+	gap: 12px;
+}
+
+.admin-card .table-row {
+	display: grid;
+	grid-template-columns: 1.1fr 1.1fr 2.2fr 0.6fr 0.6fr 1.3fr; /* Auteur | Intitulé | Contenu | Ordre | Actif | Actions */
+	align-items: center;
+	gap: 12px;
+	padding: 12px;
+	background: #ffffff;
+	border: 1px solid #e9ecef;
+	border-radius: 12px;
+	box-shadow: 0 1px 2px rgba(0,0,0,0.04);
+}
+
+.admin-card .table-row.table-header {
+	position: sticky;
+	top: 0;
+	background: #f8f9fa;
+	z-index: 1;
+	border: 1px solid #e9ecef;
+	box-shadow: none;
+	font-weight: 600;
+}
+
+.admin-card .table-row input[type="text"],
+.admin-card .table-row input[type="number"],
+.admin-card .table-row textarea,
+.admin-card .table-row input[type="url"] {
+	width: 100%;
+	padding: 10px 12px;
+	border: 1.5px solid #e5e7eb;
+	border-radius: 10px;
+	background: #fafafa;
+	font-size: 14px;
+	color: #34495e;
+	transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.admin-card .table-row textarea { min-height: 70px; resize: vertical; }
+
+.admin-card .table-row input[type="text"]:focus,
+.admin-card .table-row input[type="number"]:focus,
+.admin-card .table-row textarea:focus {
+	outline: none;
+	border-color: var(--clr-admin-accent);
+	background: #fff;
+	box-shadow: 0 0 0 4px rgba(226,60,142,0.12);
+}
+
+.admin-card .table-row input[type="checkbox"] {
+	transform: scale(1.1);
+	accent-color: var(--clr-admin-accent);
+}
+
+.admin-card .table-row .btn-admin { padding: 0.6rem 0.9rem; }
+.admin-card .table-row .btn-admin + .btn-admin { margin-left: 6px; }
+
+/* Responsive stacking for small screens */
+@media (max-width: 980px) {
+	.admin-card .table-row { grid-template-columns: 1fr; align-items: stretch; }
+	.admin-card .table-row.table-header { display: none; }
+}
+
+/* Specific column templates per table context */
+.admin-card .table--features .table-row,
+.admin-card .table--testimonials .table-row {
+	grid-template-columns: 1.2fr 1.8fr 0.6fr 0.5fr 1.4fr; /* Will be overridden by explicit row templates below */
+}
+
+.table--features .table-row { grid-template-columns: 1.2fr 1.8fr 0.6fr 0.4fr 1.4fr; }
+.table--features .table-row .btn-admin { white-space: nowrap; }
+
+.table--testimonials .table-row { grid-template-columns: 1.1fr 1.1fr 2.2fr 0.6fr 0.6fr 1.3fr; }
+
+/* === Admin Create/Edit Forms (form-grid) === */
+.admin-card .form-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+	gap: 16px 24px;
+	align-items: start;
+}
+
+.admin-card .form-grid label {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+}
+
+.admin-card .form-grid label span {
+	font-weight: 600;
+	color: var(--clr-admin-primary);
+}
+
+.admin-card .form-grid input[type="text"],
+.admin-card .form-grid input[type="number"],
+.admin-card .form-grid input[type="url"],
+.admin-card .form-grid input[type="email"],
+.admin-card .form-grid textarea {
+	width: 100%;
+	padding: 12px 14px;
+	border: 1.5px solid #e5e7eb;
+	border-radius: 10px;
+	background: #fafafa;
+	font-size: 14px;
+	color: #34495e;
+	transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.admin-card .form-grid textarea { min-height: 92px; resize: vertical; grid-column: 1 / -1; }
+
+.admin-card .form-grid input:focus,
+.admin-card .form-grid textarea:focus {
+	outline: none;
+	border-color: var(--clr-admin-accent);
+	background: #fff;
+	box-shadow: 0 0 0 4px rgba(226,60,142,0.12);
+}
+
+.admin-card .form-grid label:has(input[type="checkbox"]) {
+	flex-direction: row;
+	align-items: center;
+}
+
+.admin-card .form-grid input[type="checkbox"] {
+	transform: scale(1.1);
+	accent-color: var(--clr-admin-accent);
+}
+
+.admin-card .form-grid .form-actions {
+	grid-column: 1 / -1;
+	display: flex;
+	gap: 12px;
+	margin-top: 8px;
+}
+
+/* Dropdown menu for admin navbar - enhanced */
+.dropdown {
+  position: relative;
+  display: inline-block;
+  margin-right: 1rem;
+}
+.dropbtn {
+  background: #fff;
+  color: #e23c8e;
+  padding: 0.7rem 1.5rem 0.7rem 1.2rem;
+  font-size: 1.08rem;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 700;
+  transition: background 0.2s, color 0.2s;
+  box-shadow: 0 2px 8px rgba(226,60,142,0.07);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  position: relative;
+}
+.dropbtn .arrow {
+  font-size: 1rem;
+  margin-left: 0.5rem;
+  transition: transform 0.2s;
+}
+.dropdown.open .dropbtn .arrow {
+  transform: rotate(180deg);
+}
+.dropbtn:hover, .dropbtn:focus {
+  background: #fce7f3;
+  color: #b82d74;
+}
+.dropdown-content {
+  display: none;
+  position: absolute;
+  background-color: #fff;
+  min-width: 200px;
+  box-shadow: 0 12px 32px rgba(226,60,142,0.13);
+  border-radius: 12px;
+  z-index: 1000;
+  margin-top: 0.5rem;
+  padding: 0.5rem 0;
+  right: 0;
+}
+.dropdown.open .dropdown-content {
+  display: block;
+}
+.dropdown-content a {
+  color: #b82d74;
+  padding: 0.85rem 1.5rem 0.85rem 2.2rem;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  border-radius: 8px;
+  font-size: 1.05rem;
+  font-weight: 500;
+  transition: background 0.2s, color 0.2s;
+  position: relative;
+}
+.dropdown-content a:hover, .dropdown-content a.active {
+  background: #fce7f3;
+  color: #e23c8e;
+}
+.dropdown-content a::before {
+  content: attr(data-icon);
+  position: absolute;
+  left: 1rem;
+  font-size: 1.1em;
+  opacity: 0.85;
+}
+@media (max-width: 900px) {
+  .dropdown-content { left: 0; right: auto; min-width: 140px; }
+  .dropbtn { font-size: 0.98rem; padding: 0.5rem 1rem; }
+}
+
+/* JS for click-to-open dropdown */
+.navbar .dropdown .dropbtn {
+  user-select: none;
+}
+
+/* Bigger logo for admin navbar */
+.admin-dashboard-container .logo__img {
+  height: 64px;
+  width: auto;
+  margin-right: 1rem;
+}
+@media (max-width: 768px) {
+  .admin-dashboard-container .logo__img {
+    height: 48px;
+  }
+}

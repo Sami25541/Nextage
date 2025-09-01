@@ -1,0 +1,100 @@
+/* Top Navigation Bar */
+
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: var(--clr-bg-alt);
+    padding: 1rem 2rem;
+    color: var(--clr-text);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    box-shadow: var(--shadow-sm);
+    border-bottom: 1px solid var(--clr-gray-200); 
+}
+
+/* Navbar grouping with logo */
+.navbar { gap: 1rem; }
+.navbar-left { display: flex; align-items: center; gap: 1.25rem; }
+.logo { display: inline-flex; align-items: center; }
+.logo__img { height: 48px; width: auto; object-fit: contain; }
+
+@media (max-width: 768px) {
+  .logo__img { height: 40px; }
+}
+
+/* Left nav links */
+.nav-links {
+    display: flex;
+    gap: 2rem;
+    font-weight: 500;
+}
+
+.nav-links a {
+    color: var(--clr-text);
+    text-decoration: none;
+    transition: color 0.3s ease, border-color 0.3s ease;
+    padding-bottom: 5px;
+    border-bottom: 2px solid transparent;
+}
+
+.nav-links a:hover, .nav-links a.active {
+    color: var(--clr-primary);
+    border-bottom-color: var(--clr-primary);
+}
+
+/* Right user section */
+.user-info {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.user-info span {
+    font-weight: bold;
+    color: var(--clr-text);
+}
+
+.profile-button {
+    background-color: var(--clr-primary);
+    color: white;
+    padding: 0.5rem 1rem;
+    border-radius: 50px;
+    font-size: 0.9rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    border: none;
+    text-decoration: none;
+}
+
+.profile-button:hover {
+    background-color: var(--clr-primary-dark);
+}
+
+.logout-button {
+    background-color: var(--clr-gray-200);
+    color: var(--clr-text);
+    padding: 0.5rem 1rem;
+    border-radius: 50px;
+    font-size: 0.9rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s ease, color 0.3s ease;
+    border: none;
+    text-decoration: none;
+}
+
+.logout-button:hover {
+    background-color: var(--clr-gray-300);
+}
+
+/* === Main Container === */
+.entreprise-dashboard-container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 2rem auto;
+}
+
+/* Remove homepage top padding for dashboard pages */
+body { padding-top: 0; }

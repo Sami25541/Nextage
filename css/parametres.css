@@ -1,0 +1,170 @@
+:root {
+    --clr-primary: #e23c8e; /* Brand Pink */
+    --clr-primary-dark: #b82d74;
+    --clr-primary-light-transparent: rgba(226, 60, 142, 0.2);
+    --clr-bg: #f8fafc;
+    --clr-bg-alt: #ffffff;
+    --clr-text: #1e293b;
+    --clr-text-light: #64748b;
+    --clr-border: #e2e8f0;
+    --clr-success: #10b981;
+    --clr-error: #ef4444;
+    --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+}
+
+body {
+    background-color: var(--clr-bg);
+}
+
+.settings-container {
+    max-width: 800px;
+    margin: 2rem auto;
+    padding: 1rem;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+.settings-header {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.settings-header h1 {
+    font-size: 2.5rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    background: linear-gradient(135deg, #e23c8e, #8b5cf6);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.settings-card {
+    background-color: var(--clr-bg-alt);
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+    padding: 2rem;
+    margin-bottom: 2rem;
+    border: 1px solid #f1f5f9;
+    position: relative;
+    overflow: hidden;
+}
+.settings-card::before {
+    content: '';
+    position: absolute; left: 0; right: 0; top: 0; height: 4px;
+    background: linear-gradient(135deg, #e23c8e, #8b5cf6);
+}
+
+.settings-card h3 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--clr-text);
+    margin: 0 0 1.5rem 0;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--clr-border);
+}
+
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+.form-group label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    color: var(--clr-text);
+}
+
+.form-group input[type="text"],
+.form-group input[type="email"],
+.form-group input[type="password"],
+.form-group input[type="file"],
+.form-group textarea {
+    width: 100%;
+    padding: 0.85rem 1rem;
+    border: 2px solid var(--clr-border);
+    border-radius: 12px;
+    font-size: 1rem;
+    transition: border-color 0.2s, box-shadow 0.2s, background-color 0.2s;
+    background: #fafafa;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: var(--clr-primary);
+    box-shadow: 0 0 0 4px var(--clr-primary-light-transparent);
+    background: #fff;
+}
+
+.btn-submit {
+    background: linear-gradient(135deg, #e23c8e, #8b5cf6);
+    color: #fff;
+    padding: 0.95rem 1.5rem;
+    border: none;
+    border-radius: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    display: inline-block;
+    text-decoration: none;
+    box-shadow: 0 10px 28px rgba(226,60,142,0.28);
+}
+
+.btn-submit:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 16px 40px rgba(226,60,142,0.35);
+}
+
+.btn-cancel {
+    display: inline-block;
+    text-align: center;
+    margin-top: 1rem;
+    color: var(--clr-text-light);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.btn-cancel:hover {
+    color: var(--clr-primary);
+}
+
+.alert {
+    padding: 1rem;
+    margin-bottom: 1.5rem;
+    border-radius: 12px;
+    border: 1px solid transparent;
+}
+
+.alert.success { background-color: #d1fae5; color: #065f46; border-color: #a7f3d0; }
+.alert.error { background-color: #fee2e2; color: #991b1b; border-color: #fecaca; }
+
+/* Profile picture preview */
+.profile-picture-preview {
+	display: flex;
+	align-items: center;
+	margin-bottom: 1rem;
+}
+.profile-picture-preview img {
+	width: 96px;
+	height: 96px;
+	border-radius: 50%;
+	object-fit: cover;
+	box-shadow: var(--shadow);
+	border: 3px solid #fff;
+}
+
+/* Password strength meter */
+.password-meter {
+	margin-top: 0.5rem;
+	width: 100%;
+	height: 6px;
+	background: #e5e7eb;
+	border-radius: 999px;
+	overflow: hidden;
+}
+.password-meter .bar {
+	width: 0%;
+	height: 100%;
+	background: #ef4444;
+	transition: width 0.2s ease, background-color 0.2s ease;
+}

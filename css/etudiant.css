@@ -1,0 +1,724 @@
+@import url('theme.css');
+
+/* === Student Dashboard Styles === */
+
+/* ==== Brand-scoped variables for Student dashboard ==== */
+.etudiant-dashboard-container {
+  --clr-primary: #e23c8e; /* KreaLead pink */
+  --clr-secondary: #8b5cf6; /* violet */
+  --clr-text: #0f172a;
+  --clr-text-on-dark: #ffffff;
+  --clr-gray-100: #f3f4f6;
+  --clr-gray-200: #e5e7eb;
+  --clr-gray-500: #6b7280;
+  --clr-gray-600: #4b5563;
+  --clr-white: #ffffff;
+  --clr-success: #10b981;
+  --clr-success-rgb: 16,185,129;
+  --clr-success-dark: #047857;
+  --clr-error: #ef4444;
+  --clr-error-rgb: 239,68,68;
+  --clr-error-dark: #991b1b;
+  --clr-warning: #f59e0b;
+  --clr-warning-rgb: 245,158,11;
+  --clr-warning-dark: #92400e;
+  --shadow: 0 8px 20px rgba(0,0,0,0.08);
+  --shadow-lg: 0 16px 40px rgba(0,0,0,0.12);
+}
+
+/* === Student Dashboard Container === */
+.etudiant-dashboard-container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 2rem auto;
+    padding: 0 1rem;
+}
+
+/* === Student Header === */
+.etudiant-header {
+    background: linear-gradient(135deg, var(--clr-primary), var(--clr-secondary));
+    color: var(--clr-text-on-dark);
+    padding: 2.5rem 2rem;
+    border-radius: 16px;
+    margin-bottom: 2rem;
+    text-align: center;
+    box-shadow: var(--shadow-lg);
+}
+
+.etudiant-header h1 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin: 0 0 0.5rem 0;
+}
+
+.etudiant-header p {
+    font-size: 1.1rem;
+    opacity: 0.9;
+    margin: 0;
+}
+
+/* Header accent */
+.etudiant-header { position: relative; }
+.etudiant-header::after {
+  content: '';
+  position: absolute; left: 0; right: 0; bottom: 0; height: 4px;
+  background: linear-gradient(90deg, var(--clr-primary), var(--clr-secondary));
+  opacity: 0.6; border-radius: 0 0 16px 16px;
+}
+
+/* === Stats Cards === */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.stat-card {
+    background: var(--clr-bg-alt);
+    padding: 1.5rem;
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+    border-left: 4px solid var(--clr-primary);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-lg);
+}
+
+.stat-card h3 {
+    font-size: 0.9rem;
+    color: var(--clr-gray-500);
+    margin: 0 0 0.5rem 0;
+    text-transform: uppercase;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+.stat-card .stat-number {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--clr-primary);
+    margin: 0;
+}
+
+/* Stat and offer card top gradient bar */
+.stat-card::before,
+.offer-card::before,
+.application-card::before,
+.offer-summary-card::before,
+.application-form-card::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0; height: 4px;
+  background: linear-gradient(135deg, var(--clr-primary), var(--clr-secondary));
+  border-top-left-radius: 12px; border-top-right-radius: 12px;
+}
+
+.stat-card,
+.offer-card,
+.application-card,
+.offer-summary-card,
+.application-form-card { position: relative; overflow: hidden; }
+
+/* === Offers Grid === */
+.offers-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.offer-card {
+    background: var(--clr-bg-alt);
+    border-radius: 12px;
+    padding: 1.5rem;
+    box-shadow: var(--shadow);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    border: 1px solid var(--clr-gray-200);
+}
+
+.offer-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lg);
+}
+
+.offer-card h3 {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--clr-text);
+    margin: 0 0 1rem 0;
+    line-height: 1.3;
+}
+
+.offer-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+}
+
+.offer-tag {
+    background: var(--clr-gray-100);
+    color: var(--clr-gray-600);
+    padding: 0.25rem 0.75rem;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 500;
+}
+
+.offer-tag.company {
+    background: linear-gradient(135deg, var(--clr-primary), var(--clr-secondary));
+    color: var(--clr-text-on-dark);
+}
+
+.offer-description {
+    color: var(--clr-gray-600);
+    font-size: 0.95rem;
+    line-height: 1.5;
+    margin-bottom: 1rem;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.offer-details {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+    font-size: 0.9rem;
+}
+
+.offer-detail {
+    color: var(--clr-gray-600);
+}
+
+.offer-detail strong {
+    color: var(--clr-text);
+}
+
+.offer-actions {
+    display: flex;
+    gap: 0.75rem;
+    align-items: center;
+    margin-top: 1.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--clr-gray-200);
+}
+
+.offer-actions .btn-etudiant {
+    flex: 1;
+    justify-content: center;
+}
+
+/* === Applications Grid === */
+.applications-grid {
+    display: grid;
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.application-card {
+    background: var(--clr-bg-alt);
+    border-radius: 12px;
+    padding: 1.5rem;
+    box-shadow: var(--shadow);
+    border-left: 4px solid var(--clr-primary);
+}
+
+.application-card h3 {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--clr-text);
+    margin: 0 0 1rem 0;
+}
+
+.application-meta {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.application-info {
+    font-size: 0.9rem;
+    color: var(--clr-gray-600);
+}
+
+.application-info strong {
+    color: var(--clr-text);
+}
+
+.application-files {
+    display: flex;
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+.file-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: var(--clr-gray-100);
+    color: var(--clr-gray-600);
+    padding: 0.5rem 1rem;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+
+.file-link:hover {
+    background: var(--clr-gray-200);
+}
+
+/* File link hover glow */
+.file-link:hover { box-shadow: 0 8px 20px rgba(0,0,0,0.08); }
+
+/* === Status Indicators === */
+.etudiant-status-indicator {
+    display: inline-block;
+    padding: 0.4rem 0.8rem;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.etudiant-status-indicator.en-attente {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.etudiant-status-indicator.acceptee {
+    background: #d1fae5;
+    color: #065f46;
+}
+
+.etudiant-status-indicator.refusee {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+/* Status indicators borders */
+.etudiant-status-indicator { border: 1px solid rgba(0,0,0,0.05); }
+
+/* === Buttons === */
+.btn-etudiant {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.5rem;
+    border-radius: 8px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.2s ease;
+    cursor: pointer;
+    border: none;
+    font-size: 0.95rem;
+}
+
+.btn-etudiant-primary {
+    background: linear-gradient(135deg, var(--clr-primary), var(--clr-secondary));
+    color: var(--clr-text-on-dark);
+}
+
+.btn-etudiant-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow);
+}
+
+.btn-disabled {
+    background: var(--clr-gray-200);
+    color: var(--clr-text-light);
+    cursor: not-allowed;
+    text-align: center;
+    padding: 0.75rem 1.5rem;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    border: none;
+    width: 100%;
+    display: block;
+}
+
+.btn-etudiant-secondary {
+    background: var(--clr-gray-100);
+    color: var(--clr-text);
+    border: 1px solid var(--clr-gray-200);
+}
+
+.btn-etudiant-secondary:hover {
+    background: var(--clr-gray-200);
+}
+
+.btn-etudiant-outline {
+    background: transparent;
+    color: var(--clr-student-primary);
+    border: 2px solid var(--clr-student-primary);
+}
+
+.btn-etudiant-outline:hover {
+    background: var(--clr-student-primary);
+    color: white;
+}
+
+/* Buttons: focus/hover polish */
+.btn-etudiant-primary,
+.btn-etudiant-secondary,
+.btn-etudiant-outline {
+  outline: none;
+}
+.btn-etudiant-primary:hover { box-shadow: 0 10px 28px rgba(226,60,142,0.28); }
+.btn-etudiant-primary:focus-visible { box-shadow: 0 0 0 4px rgba(226,60,142,0.25); }
+.btn-etudiant-outline:focus-visible { box-shadow: 0 0 0 4px rgba(226,60,142,0.25); }
+
+/* === Empty States === */
+.empty-state {
+    text-align: center;
+    padding: 3rem 2rem;
+    color: var(--clr-text-light);
+}
+
+.empty-state h3 {
+    font-size: 1.25rem;
+    color: var(--clr-text);
+    margin-bottom: 0.5rem;
+}
+
+.empty-state p {
+    margin-bottom: 1.5rem;
+}
+
+/* Alerts removed to use global styles */
+
+/* === Application Form Page === */
+.application-form-container {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    margin-top: 2rem;
+}
+
+@media (min-width: 992px) {
+    .application-form-container {
+        grid-template-columns: 400px 1fr;
+    }
+}
+
+.offer-summary-card,
+.application-form-card {
+    background: var(--clr-bg-alt);
+    border-radius: 12px;
+    padding: 2rem;
+    box-shadow: var(--shadow);
+}
+
+.offer-summary-card h3,
+.application-form-card h3 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--clr-text);
+    margin: 0 0 1.5rem 0;
+    border-bottom: 1px solid var(--clr-gray-200);
+    padding-bottom: 1rem;
+}
+
+.offer-summary-details p {
+    margin: 0 0 1rem 0;
+    color: var(--clr-gray-600);
+    font-size: 0.95rem;
+}
+
+.offer-summary-details strong {
+    color: var(--clr-text);
+    display: block;
+    margin-bottom: 0.25rem;
+}
+
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+    color: var(--clr-text);
+}
+
+.form-group input[type="file"] {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--clr-gray-200);
+    border-radius: 8px;
+    font-size: 0.95rem;
+    cursor: pointer;
+}
+
+.form-group input[type="file"]::file-selector-button {
+    background: var(--clr-gray-100);
+    border: none;
+    padding: 0.75rem 1rem;
+    border-radius: 8px 0 0 8px;
+    margin: -0.75rem -1rem;
+    margin-right: 1rem;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.form-group input[type="file"]::file-selector-button:hover {
+    background: var(--clr-gray-200);
+}
+
+.form-actions {
+    display: flex;
+    gap: 1rem;
+    margin-top: 2rem;
+    justify-content: flex-end;
+}
+
+/* === Dashboard Stats === */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+    margin-top: 2rem;
+    margin-bottom: 2rem;
+}
+
+.stat-card {
+    background: var(--clr-white);
+    border-radius: 12px;
+    padding: 1.5rem 2rem;
+    box-shadow: var(--shadow-md);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    border-left: 5px solid transparent;
+    transition: all 0.3s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-lg);
+}
+
+.stat-card.offers {
+    border-left-color: var(--clr-primary);
+}
+
+.stat-card.applications {
+    border-left-color: var(--clr-secondary);
+}
+
+.stat-card.accepted {
+    border-left-color: var(--clr-success);
+}
+
+.stat-card-value {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--clr-text);
+}
+
+.stat-card-label {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--clr-gray-500);
+    margin-top: 0.5rem;
+}
+
+.quick-links {
+    margin-top: 2rem;
+}
+
+.quick-links h2 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--clr-text);
+    margin-bottom: 1rem;
+}
+
+/* Tag hover */
+.offer-tag.company { filter: brightness(1.03); }
+
+
+/* === Responsive Design === */
+@media (max-width: 768px) {
+    .etudiant-dashboard-container {
+        width: 95%;
+        padding: 0 0.5rem;
+    }
+    
+    .etudiant-header {
+        padding: 2rem 1.5rem;
+    }
+    
+    .etudiant-header h1 {
+        font-size: 2rem;
+    }
+    
+    .offers-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .offer-details {
+        grid-template-columns: 1fr;
+    }
+    
+    .application-meta {
+        grid-template-columns: 1fr;
+    }
+    
+    .offer-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    
+    .btn-etudiant {
+        justify-content: center;
+    }
+}
+
+/* === Student Profile Page === */
+.profile-section {
+    margin-top: 2rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--clr-gray-200);
+}
+
+.profile-section h3 {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--clr-text);
+    margin-bottom: 1.5rem;
+}
+
+.skills-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    padding-top: 0.25rem;
+}
+
+.skill-badge {
+    background-color: var(--clr-primary);
+    color: var(--clr-text-on-dark);
+    padding: 0.35rem 0.85rem;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    transition: background-color 0.2s ease;
+}
+
+.skill-badge:hover {
+    background-color: var(--clr-secondary);
+}
+
+/* ==== Stronger brand visuals for Student dashboard ==== */
+
+/* Page background for subtle depth */
+.etudiant-dashboard-container {
+  background: linear-gradient(180deg, #ffffff 0%, #fff5fb 100%);
+}
+
+/* Header glow + decorative bubble */
+.etudiant-header {
+  box-shadow: 0 30px 70px rgba(226, 60, 142, 0.22);
+  position: relative;
+  overflow: hidden;
+}
+.etudiant-header::before {
+  content: '';
+  position: absolute; right: -80px; top: -80px; width: 220px; height: 220px; border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(255,255,255,0.3), rgba(255,255,255,0));
+  filter: blur(2px);
+}
+
+/* Stat numbers with brand gradient text */
+.stat-card .stat-number {
+  background: linear-gradient(135deg, var(--clr-primary), var(--clr-secondary));
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+
+/* Card gradient outlines on hover */
+.offer-card, .application-card, .offer-summary-card, .application-form-card {
+  border: 1px solid rgba(226,60,142,0.12);
+  background: linear-gradient(180deg, #ffffff 0%, #fffafd 100%);
+  position: relative; overflow: hidden; border-radius: 16px;
+}
+.offer-card::after, .application-card::after, .offer-summary-card::after, .application-form-card::after {
+  content: '';
+  position: absolute; inset: 0; border-radius: inherit; border: 2px solid transparent;
+  background: linear-gradient(135deg, rgba(226,60,142,0.35), rgba(139,92,246,0.35)) border-box;
+  -webkit-mask: linear-gradient(#000 0 0) padding-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor; mask-composite: exclude; opacity: 0; transition: opacity 0.25s ease;
+  pointer-events: none;
+}
+.offer-card:hover::after, .application-card:hover::after, .offer-summary-card:hover::after, .application-form-card:hover::after { opacity: 1; }
+
+/* Buttons: ensure strong focus/hover */
+.btn-etudiant-primary { box-shadow: 0 10px 28px rgba(226,60,142,0.24); }
+.btn-etudiant-primary:hover { box-shadow: 0 16px 40px rgba(226,60,142,0.30); }
+.btn-etudiant-primary:focus-visible,
+.btn-etudiant-secondary:focus-visible,
+.btn-etudiant-outline:focus-visible { outline: none; box-shadow: 0 0 0 4px rgba(226,60,142,0.22); }
+
+/* Form inputs focus polish inside application form */
+.application-form-card input,
+.application-form-card select,
+.application-form-card textarea {
+  background: #fafafa; border: 2px solid rgba(226,60,142,0.12); border-radius: 12px; padding: 0.85rem 1rem;
+  transition: all 0.2s ease;
+}
+.application-form-card input:focus,
+.application-form-card select:focus,
+.application-form-card textarea:focus {
+  outline: none; border-color: var(--clr-primary); box-shadow: 0 0 0 4px rgba(226,60,142,0.12); background: #fff;
+}
+
+/* === Brand bridge to match homepage more closely (student) === */
+.etudiant-dashboard-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  font-family: 'Inter', system-ui, -apple-system, Segoe UI, Roboto, 'Helvetica Neue', Arial;
+  --gradient-primary: linear-gradient(135deg, #e23c8e 0%, #8b5cf6 100%);
+}
+
+.etudiant-dashboard-container .section-title {
+  font-family: 'Poppins', sans-serif; font-weight: 800; letter-spacing: -0.02em;
+  font-size: clamp(1.5rem, 2vw, 2rem);
+  background: var(--gradient-primary); -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+
+.etudiant-dashboard-container .btn,
+.etudiant-dashboard-container .button {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+  padding: 0.9rem 1.4rem; border-radius: 12px; font-weight: 700; border: none; cursor: pointer;
+}
+.etudiant-dashboard-container .btn--primary { background: var(--gradient-primary); color: #fff; box-shadow: 0 10px 28px rgba(226,60,142,0.28); }
+.etudiant-dashboard-container .btn--primary:hover { transform: translateY(-2px); box-shadow: 0 16px 40px rgba(226,60,142,0.35); }
+.etudiant-dashboard-container .btn--secondary { background: rgba(226,60,142,0.08); color: #b82d74; border: 1px solid rgba(226,60,142,0.18); }
+.etudiant-dashboard-container .btn:focus-visible { outline: none; box-shadow: 0 0 0 4px rgba(226,60,142,0.22); }
+
+:root {
+  --clr-primary: #e23c8e;
+  --clr-primary-dark: #b82d74;
+  --clr-bg: #ffffff;
+  --clr-bg-alt: #ffffff;
+  --clr-text: #1f2937;
+  --clr-gray-200: #e5e7eb;
+  --clr-gray-300: #d1d5db;
+}
+
+.navbar { background: #ffffff; border-bottom: 1px solid var(--clr-gray-200); }
+.nav-links a { color: #e23c8e !important; border-bottom-color: transparent; }
+.nav-links a:hover, .nav-links a.active { color: #b82d74 !important; border-bottom-color: #e23c8e; }
+.profile-button { background-color: #e23c8e; }
+.profile-button:hover { background-color: #b82d74; }
+.logout-button:hover { background-color: var(--clr-gray-300); }

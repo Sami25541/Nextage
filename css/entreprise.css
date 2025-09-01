@@ -1,0 +1,520 @@
+/* ==== Brand-scoped variables for Entreprise dashboard ==== */
+.entreprise-dashboard-container {
+  --clr-primary: #e23c8e; /* KreaLead pink */
+  --clr-primary-dark: #b82d74;
+  --clr-secondary: #8b5cf6; /* violet */
+  --clr-secondary-dark: #7c3aed;
+  --clr-success: #10b981;
+  --clr-error: #ef4444;
+  --clr-gray-200: #e5e7eb;
+  --clr-gray-600: #4b5563;
+  --clr-bg-alt: #ffffff;
+  --shadow-sm: 0 6px 16px rgba(0,0,0,0.08);
+  --shadow-md: 0 12px 30px rgba(0,0,0,0.10);
+  --shadow-lg: 0 20px 45px rgba(0,0,0,0.12);
+}
+
+/* === Brand bridge to match homepage more closely === */
+.entreprise-dashboard-container {
+  /* Match homepage wrapper width/centering */
+  max-width: 1200px;
+  margin: 0 auto;
+  /* Reuse homepage fonts */
+  font-family: 'Inter', system-ui, -apple-system, Segoe UI, Roboto, 'Helvetica Neue', Arial, 'Noto Sans', 'Liberation Sans', 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+  --gradient-primary: linear-gradient(135deg, #e23c8e 0%, #8b5cf6 100%);
+}
+
+/* Ensure entreprise dashboard container centers like homepage wrapper */
+.entreprise-dashboard-container {
+  width: min(90%, 70rem);
+  margin-inline: auto;
+  padding-top: 1.5rem;
+}
+
+/* Unify heading styling with homepage tone */
+.entreprise-dashboard-container h2.section-title,
+.entreprise-dashboard-container .section-title {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  font-size: clamp(1.5rem, 2vw, 2rem);
+  background: var(--gradient-primary);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  margin: 0 0 1rem 0;
+}
+
+/* Unify generic buttons to homepage look (scoped) */
+.entreprise-dashboard-container .btn,
+.entreprise-dashboard-container .button {
+  display: inline-flex; align-items: center; justify-content: center;
+  gap: 0.5rem; padding: 0.9rem 1.4rem; border-radius: 12px; font-weight: 700;
+  text-decoration: none; cursor: pointer; transition: all 0.25s ease; border: none;
+}
+.entreprise-dashboard-container .btn--primary { background: var(--gradient-primary); color: #fff; box-shadow: 0 10px 28px rgba(226,60,142,0.28); }
+.entreprise-dashboard-container .btn--primary:hover { transform: translateY(-2px); box-shadow: 0 16px 40px rgba(226,60,142,0.35); }
+.entreprise-dashboard-container .btn--secondary {
+  background: rgba(226,60,142,0.08); color: #b82d74; backdrop-filter: saturate(140%) blur(2px);
+  border: 1px solid rgba(226,60,142,0.18); box-shadow: 0 8px 20px rgba(226,60,142,0.12);
+}
+.entreprise-dashboard-container .btn--secondary:hover { transform: translateY(-2px); border-color: rgba(226,60,142,0.35); }
+.entreprise-dashboard-container .btn:focus-visible { outline: none; box-shadow: 0 0 0 4px rgba(226,60,142,0.22); }
+
+/* Lift radii to match homepage */
+.entreprise-header { border-radius: 20px; }
+.entreprise-stat-card, .offer-card, .application-card, .offer-form-card { border-radius: 20px; }
+
+/* Links color consistency */
+.entreprise-dashboard-container a { color: #b82d74; text-decoration: none; transition: color 0.2s ease; }
+.entreprise-dashboard-container a:hover { color: #8b5cf6; }
+
+/* Accents on cards */
+.entreprise-stat-card::before,
+.offer-card::before,
+.application-card::before,
+.offer-form-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 4px;
+  background: linear-gradient(135deg, var(--clr-primary), var(--clr-secondary));
+  border-top-left-radius: 12px;
+  border-top-right-radius: 12px;
+  opacity: 0.85;
+}
+
+.offer-card,
+.application-card,
+.offer-form-card,
+.entreprise-stat-card {
+  position: relative;
+  overflow: hidden;
+}
+
+/* === Entreprise Dashboard General Styles === */
+
+.entreprise-dashboard-container {
+    padding: 2rem;
+    background-color: var(--clr-bg-alt);
+}
+
+/* === Dashboard Header === */
+.entreprise-header {
+    background: linear-gradient(135deg, var(--clr-primary), var(--clr-secondary));
+    color: white;
+    padding: 2.5rem;
+    border-radius: 12px;
+    margin-bottom: 2rem;
+    box-shadow: var(--shadow-md);
+    text-align: center;
+}
+
+.entreprise-header h1 {
+    margin: 0;
+    font-family: var(--ff-heading);
+    font-size: 2.5rem;
+    font-weight: 700;
+}
+
+.entreprise-header p {
+    font-size: 1.1rem;
+    opacity: 0.9;
+    margin-top: 0.5rem;
+}
+
+/* === Stat Cards === */
+.entreprise-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.entreprise-stat-card {
+    background: white;
+    border-radius: 12px;
+    padding: 1.5rem;
+    text-align: center;
+    box-shadow: var(--shadow-sm);
+    border: 1px solid var(--clr-gray-200);
+    transition: all 0.3s ease;
+}
+
+.entreprise-stat-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-lg);
+}
+
+.entreprise-stat-card h3 {
+    color: var(--clr-primary-dark);
+    font-family: var(--ff-heading);
+    font-size: 1.1rem;
+    margin-top: 0;
+}
+
+.entreprise-stat-number {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--clr-primary);
+    margin: 1rem 0;
+}
+
+/* === Offer & Application Cards === */
+.offer-card, .application-card {
+    background: white;
+    border-radius: 12px;
+    padding: 1.5rem;
+    box-shadow: var(--shadow-md);
+    border: 1px solid var(--clr-gray-200);
+    transition: all 0.3s ease;
+    display: flex;
+    flex-direction: column;
+}
+
+.offer-card:hover, .application-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-lg);
+}
+
+.offer-card h3, .application-card h3 {
+    color: var(--clr-primary);
+    font-family: var(--ff-heading);
+    margin-top: 0;
+    font-size: 1.4rem;
+    margin-bottom: 1rem;
+}
+
+.offer-details, .application-details {
+    margin: 1rem 0;
+    flex-grow: 1;
+}
+
+.offer-actions, .application-actions {
+    display: flex;
+    gap: 1rem;
+    margin-top: 1.5rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--clr-gray-200);
+}
+
+.candidate-actions {
+    display: flex;
+    gap: 0.75rem;
+    margin-top: 1rem;
+    flex-wrap: wrap;
+}
+
+.candidate-actions .btn {
+    font-size: 0.85rem;
+    padding: 0.5rem 0.75rem;
+}
+
+/* === Forms === */
+.offer-form-card {
+    background: white;
+    padding: 2.5rem;
+    border-radius: 12px;
+    box-shadow: var(--shadow-md);
+    margin-bottom: 2rem;
+}
+
+/* === Status Indicators === */
+.entreprise-status-indicator {
+    display: inline-block;
+    padding: 0.4rem 0.9rem;
+    border-radius: 20px;
+    font-weight: 600;
+    font-size: 0.85rem;
+    text-align: center;
+}
+
+.entreprise-status-en-attente { background-color: #fef3c7; color: #92400e; }
+.entreprise-status-acceptee { background-color: #dcfce7; color: #166534; }
+.entreprise-status-refusee { background-color: #fee2e2; color: #991b1b; }
+
+/* === Buttons === */
+.btn-entreprise-accept, .btn-entreprise-refuse {
+    color: white;
+    padding: 0.6rem 1.2rem;
+    border-radius: 8px;
+    font-weight: 600;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: var(--shadow-sm);
+}
+
+.btn-entreprise-accept {
+    background: linear-gradient(135deg, var(--clr-success), var(--clr-secondary-dark));
+}
+
+.btn-entreprise-refuse {
+    background: linear-gradient(135deg, var(--clr-error), #dc2626);
+}
+
+.btn-entreprise-accept:hover, .btn-entreprise-refuse:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 30px rgba(226, 60, 142, 0.25);
+    filter: brightness(1.03);
+}
+.btn-entreprise-accept:focus-visible,
+.btn-entreprise-refuse:focus-visible {
+  box-shadow: 0 0 0 4px rgba(226, 60, 142, 0.25);
+}
+
+/* Header subtle border accent */
+.entreprise-header {
+  position: relative;
+}
+.entreprise-header::after {
+  content: '';
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--clr-primary), var(--clr-secondary));
+  opacity: 0.6;
+  border-bottom-left-radius: 12px;
+  border-bottom-right-radius: 12px;
+}
+
+/* Status badges consistency */
+.entreprise-status-indicator {
+  border: 1px solid rgba(0,0,0,0.05);
+}
+
+/* Interactive card hover */
+.offer-card:hover .offer-actions,
+.application-card:hover .application-actions {
+  border-top-color: rgba(226, 60, 142, 0.25);
+}
+
+/* === Toolbar / Filters === */
+.entreprise-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.5rem;
+}
+.entreprise-toolbar .toolbar-left,
+.entreprise-toolbar .toolbar-right { display: flex; gap: 0.75rem; align-items: center; }
+
+/* Inputs & selects */
+.input-control,
+.select-control {
+  appearance: none;
+  background: #fff;
+  border: 2px solid var(--clr-gray-200);
+  border-radius: 10px;
+  padding: 0.6rem 0.9rem;
+  color: var(--clr-gray-600);
+  transition: all 0.25s ease;
+  min-width: 220px;
+}
+.input-control:focus,
+.select-control:focus { outline: none; border-color: var(--clr-primary); box-shadow: 0 0 0 4px rgba(226,60,142,0.12); }
+.select-control { padding-right: 2rem; background-image: url("data:image/svg+xml,%3Csvg width='16' height='16' viewBox='0 0 20 20' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M5 7l5 6 5-6' stroke='%236b7280' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 0.6rem center; background-size: 14px; }
+
+/* Icon button */
+.icon-btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 40px; height: 40px; border-radius: 10px; border: 1px solid var(--clr-gray-200);
+  background: #fff; color: var(--clr-gray-600); cursor: pointer; transition: all 0.2s ease;
+}
+.icon-btn:hover { border-color: rgba(226,60,142,0.35); box-shadow: 0 6px 16px rgba(0,0,0,0.08); color: var(--clr-primary); }
+.icon-btn:focus-visible { outline: none; box-shadow: 0 0 0 4px rgba(226,60,142,0.15); }
+
+/* Tags / Chips */
+.tag, .chip {
+  display: inline-flex; align-items: center; gap: 0.35rem;
+  padding: 0.35rem 0.7rem; border-radius: 999px; font-weight: 600; font-size: 0.8rem;
+  background: #f3f4f6; color: #6b7280; border: 1px solid #e5e7eb;
+}
+.tag.pink { background: rgba(226,60,142,0.1); color: var(--clr-primary); border-color: rgba(226,60,142,0.2); }
+.tag.violet { background: rgba(139,92,246,0.1); color: var(--clr-secondary-dark); border-color: rgba(139,92,246,0.2); }
+
+/* Data table */
+.entreprise-table {
+  width: 100%; border-collapse: separate; border-spacing: 0 10px; margin: 0; 
+}
+.entreprise-table thead th {
+  text-align: left; font-weight: 700; font-size: 0.9rem; color: var(--clr-gray-600);
+  padding: 0.75rem 1rem; border-bottom: 2px solid var(--clr-gray-200);
+}
+.entreprise-table tbody tr {
+  background: #fff; box-shadow: var(--shadow-sm);
+}
+.entreprise-table tbody td {
+  padding: 0.9rem 1rem; border-top: 1px solid #f3f4f6; border-bottom: 1px solid #f3f4f6; color: #374151;
+}
+.entreprise-table tbody tr:first-child td { border-top-left-radius: 12px; border-top-right-radius: 12px; }
+.entreprise-table tbody tr:last-child td { border-bottom-left-radius: 12px; border-bottom-right-radius: 12px; }
+.entreprise-table tbody tr:hover { box-shadow: var(--shadow-md); transform: translateY(-2px); }
+
+/* Tabs */
+.entreprise-tabs { display: flex; gap: 0.5rem; border-bottom: 1px solid var(--clr-gray-200); margin-bottom: 1rem; }
+.entreprise-tab {
+  position: relative; padding: 0.75rem 1rem; border-radius: 10px 10px 0 0; font-weight: 600; color: #6b7280; cursor: pointer; transition: color 0.2s ease;
+}
+.entreprise-tab:hover { color: var(--clr-primary); }
+.entreprise-tab.active { color: var(--clr-primary); }
+.entreprise-tab.active::after {
+  content: ''; position: absolute; left: 0; right: 0; bottom: -1px; height: 3px;
+  background: linear-gradient(90deg, var(--clr-primary), var(--clr-secondary)); border-radius: 3px;
+}
+
+/* Pagination */
+.pagination { display: flex; gap: 0.5rem; align-items: center; justify-content: center; margin-top: 1.25rem; }
+.page-btn {
+  min-width: 40px; height: 40px; padding: 0 0.5rem; border-radius: 10px; border: 1px solid var(--clr-gray-200);
+  background: #fff; color: #374151; font-weight: 600; cursor: pointer; transition: all 0.2s ease;
+}
+.page-btn:hover { border-color: rgba(226,60,142,0.35); color: var(--clr-primary); box-shadow: 0 6px 16px rgba(0,0,0,0.08); }
+.page-btn.is-active { background: linear-gradient(135deg, var(--clr-primary), var(--clr-secondary)); color: #fff; border-color: transparent; }
+
+/* Alerts removed to use global styles */
+
+/* Skeleton loaders */
+.skeleton { position: relative; overflow: hidden; background: #e5e7eb; border-radius: 10px; }
+.skeleton::after { content: ''; position: absolute; inset: 0; transform: translateX(-100%);
+  background: linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,0.4), rgba(255,255,255,0));
+  animation: skeleton-shimmer 1.5s infinite; }
+@keyframes skeleton-shimmer { 100% { transform: translateX(100%); } }
+
+/* Empty state */
+.entreprise-empty { text-align: center; background: #fff; border: 1px solid var(--clr-gray-200); border-radius: 16px; padding: 3rem 2rem; box-shadow: var(--shadow-sm); }
+.entreprise-empty h3 { margin: 0 0 0.5rem 0; color: #111827; font-size: 1.35rem; }
+.entreprise-empty p { color: #6b7280; margin: 0 0 1.25rem 0; }
+
+/* Stronger, visible enhancements */
+
+/* Subtle page background to lift white cards */
+.entreprise-dashboard-container {
+  background: linear-gradient(180deg, #ffffff 0%, #fff5fb 100%);
+}
+
+/* Header: decorative glow and bubbles */
+.entreprise-header {
+  box-shadow: 0 30px 70px rgba(226, 60, 142, 0.25);
+  border-radius: 16px;
+  overflow: hidden;
+}
+.entreprise-header::before {
+  content: '';
+  position: absolute;
+  right: -80px; top: -80px;
+  width: 220px; height: 220px; border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(255,255,255,0.3), rgba(255,255,255,0));
+  filter: blur(2px);
+}
+.entreprise-header h1 {
+  text-shadow: 0 2px 20px rgba(0,0,0,0.15);
+}
+
+/* Stat cards: light gradient background and gradient numbers */
+.entreprise-stat-card {
+  background: linear-gradient(180deg, rgba(226,60,142,0.04), rgba(139,92,246,0.04));
+  border: 1px solid rgba(226,60,142,0.15);
+}
+.entreprise-stat-number {
+  background: linear-gradient(135deg, var(--clr-primary), var(--clr-secondary));
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+
+/* Offer/Application/Form cards: stronger radii and hover outline */
+.offer-card, .application-card, .offer-form-card {
+  border-radius: 16px;
+  border: 1px solid rgba(226,60,142,0.12);
+  background: linear-gradient(180deg, #ffffff 0%, #fffafd 100%);
+}
+.offer-card:hover, .application-card:hover, .offer-form-card:hover {
+  box-shadow: 0 28px 64px rgba(226, 60, 142, 0.22);
+}
+.offer-card::after, .application-card::after, .offer-form-card::after {
+  content: '';
+  position: absolute; inset: 0; border-radius: inherit;
+  border: 2px solid transparent;
+  background: linear-gradient(135deg, rgba(226,60,142,0.35), rgba(139,92,246,0.35)) border-box;
+  -webkit-mask: linear-gradient(#000 0 0) padding-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor; mask-composite: exclude;
+  opacity: 0; transition: opacity 0.25s ease;
+}
+.offer-card:hover::after, .application-card:hover::after, .offer-form-card:hover::after { opacity: 1; }
+
+/* Section titles inside cards: gradient text */
+.offer-card h3, .application-card h3 {
+  background: linear-gradient(135deg, var(--clr-primary), var(--clr-secondary));
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+
+/* Actions separator on hover already tinted; increase contrast */
+.offer-actions, .application-actions { border-top-color: rgba(226,60,142,0.18); }
+
+/* Inputs within offer forms */
+.offer-form-card input,
+.offer-form-card select,
+.offer-form-card textarea {
+  background: #fafafa; border: 2px solid rgba(226,60,142,0.12); border-radius: 12px; padding: 0.8rem 1rem;
+  transition: all 0.2s ease;
+}
+.offer-form-card input:focus,
+.offer-form-card select:focus,
+.offer-form-card textarea:focus {
+  outline: none; border-color: var(--clr-primary); box-shadow: 0 0 0 4px rgba(226,60,142,0.12); background: #fff;
+}
+.offer-form-card input,
+.offer-form-card textarea,
+.offer-form-card button,
+.offer-form-card a {
+  position: relative;
+  z-index: 10;
+  pointer-events: auto !important;
+}
+
+/* Tighten top spacing for entreprise pages */
+.entreprise-dashboard-container { padding-top: 0.5rem; }
+
+/* Responsive spacing bump */
+@media (max-width: 768px) {
+  .entreprise-stats { gap: 1.25rem; }
+  .offer-card, .application-card, .offer-form-card { padding: 1.25rem; }
+}
+
+:root {
+  /* Page-scoped brand override for entreprise pages */
+  --clr-primary: #e23c8e; /* Brand Pink */
+  --clr-primary-dark: #b82d74;
+  --clr-bg: #ffffff;
+  --clr-bg-alt: #ffffff;
+  --clr-text: #1f2937;
+  --clr-gray-200: #e5e7eb;
+  --clr-gray-300: #d1d5db;
+}
+
+/* Navbar/link overrides so it matches homepage */
+.navbar { background: #ffffff; border-bottom: 1px solid var(--clr-gray-200); }
+.nav-links a { color: #e23c8e !important; border-bottom-color: transparent; }
+.nav-links a:hover, .nav-links a.active { color: #b82d74 !important; border-bottom-color: #e23c8e; }
+.profile-button { background-color: #e23c8e; }
+.profile-button:hover { background-color: #b82d74; }
+.logout-button:hover { background-color: var(--clr-gray-300); }
+
+.application-details a {
+  position: relative;
+  z-index: 10;
+  pointer-events: auto !important;
+}
+
+.offer-actions a, .offer-actions button {
+  position: relative;
+  z-index: 10;
+  pointer-events: auto !important;
+}
+
+.offer-form-card button[type="submit"] {
+  position: relative;
+  z-index: 10;
+  pointer-events: auto !important;
+}
